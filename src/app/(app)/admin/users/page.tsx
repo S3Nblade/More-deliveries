@@ -1,4 +1,4 @@
-import { Section, Shell } from "@/components/ui";
+import { Button, Section, Shell } from "@/components/ui";
 import { couriers, restaurants, users } from "@/lib/sample-data";
 
 export default function AdminUsersPage() {
@@ -25,7 +25,15 @@ export default function AdminUsersPage() {
       </Section>
       <Section title="שליחים">
         <div className="grid gap-2">
-          {couriers.map((courier) => <p key={courier.id} className="rounded-lg border border-slate-200 p-3 font-bold">{courier.display_name} · {courier.vehicle_type} · {courier.is_active ? "פעיל" : "לא פעיל"}</p>)}
+          {couriers.map((courier) => (
+            <div key={courier.id} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
+              <p className="font-bold">{courier.display_name} · {courier.vehicle_type} · {courier.is_active ? "פעיל" : "לא פעיל"}</p>
+              <div className="flex gap-2">
+                <Button variant="secondary">פיצוי</Button>
+                <Button variant="danger">חסום</Button>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
     </Shell>

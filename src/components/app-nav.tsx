@@ -27,7 +27,7 @@ export function AppNav() {
             );
           })}
         </nav>
-        <a href="/login" className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700">כניסה</a>
+        <a href="/login" className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700">בחירת כניסה</a>
       </div>
     </header>
   );

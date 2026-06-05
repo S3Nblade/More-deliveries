@@ -19,7 +19,18 @@ export default async function RestaurantUploadPage() {
             </div>
           </div>
         </Section>
-        <Section title="אישור פרטים שחולצו">
+        <Section title="הקלדה ידנית של משימה">
+          <form className="grid gap-3">
+            <label className="grid gap-1 text-sm font-bold">שם לקוח<input className="min-h-12 rounded-lg border border-slate-300 px-3" placeholder="לדוגמה: דנה כהן" /></label>
+            <label className="grid gap-1 text-sm font-bold">טלפון לקוח<input className="min-h-12 rounded-lg border border-slate-300 px-3" placeholder="052-5551234" /></label>
+            <label className="grid gap-1 text-sm font-bold">כתובת לקוח<input className="min-h-12 rounded-lg border border-slate-300 px-3" placeholder="הבילויים 7, גדרה" /></label>
+            <label className="grid gap-1 text-sm font-bold">מחיר מוצע לשליח<input className="min-h-12 rounded-lg border border-slate-300 px-3" placeholder="₪18" /></label>
+            <label className="grid gap-1 text-sm font-bold">הערות<textarea className="min-h-24 rounded-lg border border-slate-300 p-3" placeholder="קומה, קוד, בקשות מיוחדות" /></label>
+            <Button href="/restaurant/deliveries">צור משימה ידנית</Button>
+          </form>
+        </Section>
+      </div>
+      <Section title="אישור פרטים שחולצו מהקבלה">
           {needsReview && (
             <div className="mb-4 flex gap-2 rounded-lg bg-amber-50 p-3 text-sm font-bold text-amber-800">
               <AlertTriangle size={18} /> ביטחון OCR נמוך מ-75%, נדרש אישור ידני לפני פרסום.
@@ -33,8 +44,7 @@ export default async function RestaurantUploadPage() {
             <div className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600">מרחק: {draft.distance_km} ק״מ · מחיר מוצע: ₪{draft.price_nis} · ביטחון OCR: {Math.round(draft.ocr_confidence * 100)}%</div>
             <Button href="/restaurant/deliveries">צור משלוח</Button>
           </form>
-        </Section>
-      </div>
+      </Section>
     </Shell>
   );
 }

@@ -32,3 +32,12 @@ on conflict (id) do nothing;
 
 insert into public.delivery_status_events (delivery_id, user_id, old_status, new_status, note) values
 ('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000003', 'open', 'accepted', 'השליח קיבל את המשלוח');
+
+insert into public.courier_payouts (courier_id, delivery_id, amount_nis, completed_at) values
+('20000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002', 52, '2026-06-01T18:20:00.000Z');
+
+insert into public.billing_entries (restaurant_id, delivery_id, description, amount_nis, status) values
+('10000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002', 'משלוח ראשון לציון', 52, 'disputed');
+
+insert into public.manager_actions (delivery_id, actor_user_id, target_user_id, type, note, amount_nis) values
+('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000003', 'compensation', 'פיצוי לשליח על המתנה במסעדה', 10);

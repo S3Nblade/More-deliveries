@@ -31,6 +31,7 @@ export async function createDraftDeliveryFromReceipt(imageUrl: string): Promise<
     ocr_raw_text: ocr.rawText,
     ocr_confidence: ocr.confidence,
     notes: ocr.notes,
+    completed_at: null,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };

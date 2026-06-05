@@ -110,6 +110,9 @@ Use `OCR_PROVIDER` to switch providers later. If OCR confidence is below `0.75`,
 ## Routes
 
 - `/login`
+- `/login/manager`
+- `/login/restaurant`
+- `/login/courier`
 - `/dashboard`
 - `/restaurant/upload`
 - `/restaurant/deliveries`

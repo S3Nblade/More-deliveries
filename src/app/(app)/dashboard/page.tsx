@@ -1,7 +1,7 @@
 import { Bike, PackageCheck, Store } from "lucide-react";
-import { MockMap } from "@/components/mock-map";
+import { IsraelMap } from "@/components/israel-map";
 import { Button, Metric, Section, Shell } from "@/components/ui";
-import { couriers, deliveries, restaurants } from "@/lib/sample-data";
+import { courierPayouts, couriers, deliveries, restaurants } from "@/lib/sample-data";
 
 export default function DashboardPage() {
   const openDeliveries = deliveries.filter((item) => item.status === "open");
@@ -18,6 +18,7 @@ export default function DashboardPage() {
         <Metric label="משלוחים פתוחים" value={String(openDeliveries.length)} />
         <Metric label="מסעדות פעילות" value={String(restaurants.length)} />
         <Metric label="שליחים זמינים" value={String(couriers.filter((item) => item.is_active).length)} />
+        <Metric label="רווחי שליחים היום" value={`₪${courierPayouts.reduce((sum, item) => sum + item.amount_nis, 0)}`} />
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
         <Section title="זרימות מהירות">
@@ -28,7 +29,7 @@ export default function DashboardPage() {
           </div>
         </Section>
         <Section title="מפת פעילות">
-          <MockMap deliveries={openDeliveries} />
+          <IsraelMap deliveries={openDeliveries} restaurant={restaurants[0]} />
         </Section>
       </div>
     </Shell>

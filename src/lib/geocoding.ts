@@ -8,6 +8,8 @@ const knownMockAddresses: Record<string, GeocodeResult> = {
   "דיזנגוף 125, תל אביב": { lat: 32.0806, lng: 34.7746, formattedAddress: "דיזנגוף 125, תל אביב" },
   "אבן גבירול 48, תל אביב": { lat: 32.0782, lng: 34.7812, formattedAddress: "אבן גבירול 48, תל אביב" },
   "הרצל 20, ראשון לציון": { lat: 31.9647, lng: 34.8048, formattedAddress: "הרצל 20, ראשון לציון" },
+  "הבילויים 7, גדרה": { lat: 31.8142, lng: 34.7793, formattedAddress: "הבילויים 7, גדרה" },
+  "הרצל 15, גדרה": { lat: 31.8158, lng: 34.7774, formattedAddress: "הרצל 15, גדרה" },
 };
 
 export async function geocodeAddress(address: string): Promise<GeocodeResult> {

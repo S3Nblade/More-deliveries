@@ -22,7 +22,7 @@ export function DeliveryCard({ delivery, privateView = false, ctaHref }: { deliv
       {delivery.notes && <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{delivery.notes}</p>}
       <div className="mt-4 flex items-center justify-between gap-3">
         <strong className="text-xl text-emerald-700">₪{delivery.price_nis}</strong>
-        {ctaHref && <Button href={ctaHref}>פתח משלוח</Button>}
+        {ctaHref && <Button href={ctaHref}>{delivery.status === "open" ? "קח משלוח" : "פתח משלוח"}</Button>}
       </div>
     </article>
   );

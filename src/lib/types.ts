@@ -53,8 +53,38 @@ export type Delivery = {
   ocr_raw_text: string;
   ocr_confidence: number;
   notes: string | null;
+  completed_at?: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type BillingEntry = {
+  id: string;
+  restaurant_id: string;
+  delivery_id: string;
+  description: string;
+  amount_nis: number;
+  status: "open" | "paid" | "disputed";
+  created_at: string;
+};
+
+export type CourierPayout = {
+  id: string;
+  courier_id: string;
+  delivery_id: string;
+  amount_nis: number;
+  completed_at: string;
+};
+
+export type ManagerAction = {
+  id: string;
+  delivery_id?: string;
+  actor_user_id: string;
+  target_user_id?: string;
+  type: "remove_from_courier" | "compensation" | "block_user" | "reassign" | "cancel_delivery";
+  note: string;
+  amount_nis?: number;
+  created_at: string;
 };
 
 export type DeliveryStatusEvent = {
